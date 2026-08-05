@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bbm31r5p8811g"]
+
+[ext_resource type="PackedScene" uid="uid://tr1a3bx77h3h" path="res://Models/Maps/UCN.glb" id="1_n5fbi"]
+[ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/DoorBasic.tscn" id="2_rj0ds"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cy0cm"]
+vertices = PackedVector3Array(-1.7, 0.02, -3.0018272, -1.7, 0.02, 2.9981728, 3.55, 0.02, 2.9981728, 3.55, 0.02, -3.0018272)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_height = 0.01
+agent_radius = 0.25
+
+[node name="Ucn" type="Node3D" unique_id=827366918]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=606364298]
+navigation_mesh = SubResource("NavigationMesh_cy0cm")
+
+[node name="UCN" parent="NavigationRegion3D" unique_id=1082414741 instance=ExtResource("1_n5fbi")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1076285177]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.4303005, 0)
+light_color = Color(1, 0.84000003, 0.7, 1)
+spot_range = 6.095
+spot_attenuation = 0.95
+spot_angle = 75.0
+
+[node name="Door" parent="." unique_id=893965554 instance=ExtResource("2_rj0ds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 3.5)
+
+[node name="Door2" parent="." unique_id=1196070159 instance=ExtResource("2_rj0ds")]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -0.4, 0, -3.5)

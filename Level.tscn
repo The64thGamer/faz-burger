@@ -1,16 +1,9 @@
 [gd_scene format=3 uid="uid://cifyp31jim07j"]
 
 [ext_resource type="Script" uid="uid://clntadc308nh8" path="res://Scripts/PlayerWilliam.gd" id="1_bexhn"]
-[ext_resource type="PackedScene" uid="uid://tr1a3bx77h3h" path="res://Models/Maps/UCN.glb" id="1_t7iv1"]
-[ext_resource type="Script" uid="uid://1c42n1bmx3ie" path="res://Scripts/PlayerSwitcher.gd" id="2_2nifc"]
-[ext_resource type="PackedScene" uid="uid://io4anjsjoe4s" path="res://Models/Characters/William.glb" id="4_m3clv"]
-[ext_resource type="Script" uid="uid://bm7afovt21i1w" path="res://Scripts/PlayerVanny.gd" id="4_wkftn"]
-[ext_resource type="PackedScene" uid="uid://clmbnpik0anuh" path="res://Models/Characters/Vanny.glb" id="6_mxnmf"]
-[ext_resource type="Script" uid="uid://vpsfygsemqg6" path="res://Scripts/PlayerVannyCamera.gd" id="7_mxnmf"]
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cy0cm"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_cy0cm"]
+[ext_resource type="Shader" uid="uid://c1qt2fsc6cg5n" path="res://Perspective.gdshader" id="3_wkftn"]
+[ext_resource type="Texture2D" uid="uid://de763jwdlp7uo" path="res://UI/Cursors/Door.png" id="4_m3clv"]
+[ext_resource type="Script" uid="uid://hl6qjxxle2mr" path="res://Scripts/MapGenerator.gd" id="5_q4iis"]
 
 [sub_resource type="Environment" id="Environment_cy0cm"]
 background_mode = 1
@@ -20,111 +13,71 @@ fog_light_color = Color(0, 0, 0, 1)
 fog_density = 1.0
 fog_depth_end = 50.0
 
-[node name="Node3D" type="Node3D" unique_id=922365171]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cy0cm"]
 
-[node name="UCN" parent="." unique_id=1258731406 instance=ExtResource("1_t7iv1")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cy0cm"]
+shader = ExtResource("3_wkftn")
+shader_parameter/edge_stretch = 0.10000000475
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1081712972]
-script = ExtResource("2_2nifc")
+[node name="Main Game" type="Node3D" unique_id=922365171]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1826957421]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=578354011]
+environment = SubResource("Environment_cy0cm")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=386276692]
-shape = SubResource("WorldBoundaryShape3D_cy0cm")
-
-[node name="PlayerWilliam" type="CharacterBody3D" parent="." unique_id=1278395121 groups=["Player", "William"]]
+[node name="PlayerWilliam" type="CharacterBody3D" parent="." unique_id=1278395121 groups=["Player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6321108, 0, 0)
+collision_layer = 2
 script = ExtResource("1_bexhn")
-
-[node name="William" parent="PlayerWilliam" unique_id=673405375 instance=ExtResource("4_m3clv")]
-transform = Transform3D(-0.03, 0, -2.6226832e-09, 0, 0.03, 0, 2.6226832e-09, 0, -0.03, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerWilliam" unique_id=274066785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
 shape = SubResource("CylinderShape3D_cy0cm")
 
 [node name="Cam Pivot" type="Node3D" parent="PlayerWilliam" unique_id=1876352931 groups=["WilliamCam"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6263638, 0)
 
-[node name="PlayerVanny" type="CharacterBody3D" parent="." unique_id=1833252599 groups=["Player", "Vanny"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.936727, 0, -5.2119474)
-script = ExtResource("4_wkftn")
+[node name="Camera3D" type="Camera3D" parent="PlayerWilliam/Cam Pivot" unique_id=1081712972]
 
-[node name="Vanny" parent="PlayerVanny" unique_id=728328489 instance=ExtResource("6_mxnmf")]
-transform = Transform3D(-0.03, 0, -2.6226832e-09, 0, 0.03, 0, 2.6226832e-09, 0, -0.03, 0, 0, 0)
+[node name="CanvasLayer" type="CanvasLayer" parent="PlayerWilliam/Cam Pivot/Camera3D" unique_id=1547021250]
+layer = 10
 
-[node name="Cam Offset" type="Node3D" parent="PlayerVanny" unique_id=908331052]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6780388, 0)
+[node name="ColorRect" type="ColorRect" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer" unique_id=1805518652]
+material = SubResource("ShaderMaterial_cy0cm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Cam Pivot" type="Node3D" parent="PlayerVanny/Cam Offset" unique_id=245120837 groups=["VannyCam"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4289827)
-script = ExtResource("7_mxnmf")
+[node name="UI" type="Control" parent="PlayerWilliam" unique_id=967038169]
+z_index = 30
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerVanny" unique_id=2065243210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CylinderShape3D_cy0cm")
+[node name="Cursor" type="TextureRect" parent="PlayerWilliam/UI" unique_id=908778399]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_m3clv")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=578354011]
-environment = SubResource("Environment_cy0cm")
-
-[node name="Lights" type="Node" parent="." unique_id=1323611886]
-
-[node name="AreaLight3D" type="AreaLight3D" parent="Lights" unique_id=580355132]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.4012163, 0)
-shadow_enabled = true
-
-[node name="AreaLight3D6" type="AreaLight3D" parent="Lights" unique_id=1696253833]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -11.32298, 3.883044, -0.25238037)
-light_color = Color(1, 0.8753333, 0.78, 1)
-shadow_enabled = true
-area_size = Vector2(4.2810135, 15.534564)
-
-[node name="AreaLight3D7" type="AreaLight3D" parent="Lights" unique_id=1607407104]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -17.6922, 3.4012163, 0)
-shadow_enabled = true
-area_size = Vector2(4.2810135, 15.534564)
-
-[node name="AreaLight3D8" type="AreaLight3D" parent="Lights" unique_id=203605599]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -16.794271, 3.4012163, -17.190407)
-shadow_enabled = true
-area_size = Vector2(2.5262566, 3.8726654)
-
-[node name="AreaLight3D9" type="AreaLight3D" parent="Lights" unique_id=103946364]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -11.262576, 3.4012163, -17.190407)
-shadow_enabled = true
-area_size = Vector2(2.5262566, 3.8726654)
-
-[node name="AreaLight3D10" type="AreaLight3D" parent="Lights" unique_id=1811659908]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -14.372955, 3.4012163, -10.347965)
-shadow_enabled = true
-area_size = Vector2(5.259886, 0.33569717)
-
-[node name="AreaLight3D11" type="AreaLight3D" parent="Lights" unique_id=725924913]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -5.566593, 3.4012163, 7.763771)
-shadow_enabled = true
-area_size = Vector2(1.454545, 0.33569717)
-
-[node name="AreaLight3D12" type="AreaLight3D" parent="Lights" unique_id=1350486966]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -5.6080666, 3.4012163, -9.506832)
-shadow_enabled = true
-area_size = Vector2(1.454545, 0.33569717)
-
-[node name="AreaLight3D2" type="AreaLight3D" parent="Lights" unique_id=393630367]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -19.541252, 3.4012163, 0)
-shadow_enabled = true
-area_size = Vector2(2.034546, 1)
-
-[node name="AreaLight3D5" type="AreaLight3D" parent="Lights" unique_id=715320800]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -19.541252, 3.4012163, 11.825774)
-shadow_enabled = true
-area_size = Vector2(2.034546, 1)
-
-[node name="AreaLight3D3" type="AreaLight3D" parent="Lights" unique_id=1226524452]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.7424383, 3.4012172, -5.2272754)
-shadow_enabled = true
-area_size = Vector2(2.034546, 1)
-
-[node name="AreaLight3D4" type="AreaLight3D" parent="Lights" unique_id=1716674698]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2.7424383, 3.4012172, 4.980415)
-shadow_enabled = true
-area_size = Vector2(2.034546, 1)
+[node name="Map" type="Node3D" parent="." unique_id=1797693099]
+script = ExtResource("5_q4iis")

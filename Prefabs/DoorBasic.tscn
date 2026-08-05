@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bqv3lqxox5e4y"]
+
+[ext_resource type="Script" uid="uid://bpafajwjcnr4p" path="res://Scripts/Interactables/Door.gd" id="1_0drlk"]
+[ext_resource type="AudioStream" uid="uid://b4vypah53m33i" path="res://Sounds/Door Open.wav" id="2_upxw4"]
+[ext_resource type="AudioStream" uid="uid://dg4dphxde84mq" path="res://Sounds/Door Close Start.wav" id="3_8k87m"]
+[ext_resource type="AudioStream" uid="uid://bmc8pqlgr6nye" path="res://Sounds/Door Error.wav" id="4_8k87m"]
+[ext_resource type="AudioStream" uid="uid://cx2e57783jcsi" path="res://Sounds/Door Close End.wav" id="5_vtdsb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cy0cm"]
+size = Vector3(1.8, 3, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cy0cm"]
+size = Vector3(1.8, 3, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_65kr3"]
+size = Vector3(2, 3.1, 0.3)
+
+[node name="Door" type="Node3D" unique_id=893965554 groups=["Door", "Interactables"]]
+script = ExtResource("1_0drlk")
+openSound = ExtResource("2_upxw4")
+closeSound = ExtResource("3_8k87m")
+errorSound = ExtResource("4_8k87m")
+thudSound = ExtResource("5_vtdsb")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1763808382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_cy0cm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Mesh" unique_id=1262451134]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh/StaticBody3D" unique_id=11212690]
+shape = SubResource("BoxShape3D_cy0cm")
+
+[node name="AudioB" type="AudioStreamPlayer3D" parent="Mesh" unique_id=1204147412]
+stream = ExtResource("2_upxw4")
+
+[node name="AudioC" type="AudioStreamPlayer3D" parent="Mesh" unique_id=519283589]
+stream = ExtResource("2_upxw4")
+
+[node name="AudioA" type="AudioStreamPlayer3D" parent="Mesh" unique_id=566022532]
+stream = ExtResource("2_upxw4")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=672571803]
+collision_layer = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2036164288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoxShape3D_65kr3")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=2076161323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+gizmo_extents = 1.0

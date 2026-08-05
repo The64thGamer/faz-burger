@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bw0n5ewbevmnh"
+path="res://.godot/imported/Mask On.wav-89b6758a8b173b8e2c3a8f2699878f0f.sample"
+
+[deps]
+
+source_file="res://Sounds/Mask On.wav"
+dest_files=["res://.godot/imported/Mask On.wav-89b6758a8b173b8e2c3a8f2699878f0f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
