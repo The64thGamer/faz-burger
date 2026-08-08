@@ -10,9 +10,10 @@ extends Node
 @export var errorSound : AudioStream
 @export var thudSound : AudioStream
 
-var open : bool
-var animating : bool
+var open : bool = false
+var animating : bool = false
 var cooldown : float = 0
+var firstTimeOpen : bool = true
 
 @onready var door : Node3D = $Mesh
 @onready var soundPlayerA : AudioStreamPlayer3D = $Mesh/AudioA
@@ -28,19 +29,23 @@ func interact() -> void:
 	else:
 		openDoor()
 
-func _ready() -> void:
-	openDoor()
 
 func errorDoor() -> void:
 	soundPlayerB.stream = errorSound
 	soundPlayerB.play()
 
 func openDoor() -> void:
+	if firstTimeOpen:
+		firstTimeOpen = false;
+		get_tree().get_first_node_in_group("Map").on_door_opened(self)
+		
 	print("Door '" + name + "' Opened")
 	open = true
 	soundPlayerA.stream = openSound
 	soundPlayerA.play()
 	animating = true
+	
+
 	
 func closeDoor() -> void:
 	print("Door '" + name + "' Closed")
@@ -56,9 +61,9 @@ func _process(delta: float) -> void:
 		if door.position.y < highPosition:
 			var speed_factor = remap(1.0 - progress, 0.0, 1.0, 0.2, 1.0)
 			door.position.y += openSpeed * speed_factor * delta
-			door.position.y = min(door.position.y, highPosition)
-		else:
+		if door.position.y >= highPosition:
 			if animating:
+				door.position.y = highPosition
 				animating = false
 				cooldown = openCooldown
 			else:
@@ -67,10 +72,10 @@ func _process(delta: float) -> void:
 		if door.position.y > lowPosition:
 			var speed_factor = remap(1.0 - progress, 0.0, 1.0, 0.2, 1.0)
 			door.position.y -= closeSpeed * speed_factor * delta
-			door.position.y = max(door.position.y, lowPosition)
-		else:
+		if door.position.y <= lowPosition:
 			if animating:
 				animating = false
+				door.position.y = lowPosition
 				cooldown = closeCooldown
 				soundPlayerC.stream = thudSound
 				soundPlayerC.play()

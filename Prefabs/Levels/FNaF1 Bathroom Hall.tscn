@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c7b3u1yknyrp"]
+
+[ext_resource type="PackedScene" uid="uid://2b717dy50hct" path="res://Models/Maps/FNAF1 Bathroom Hall.glb" id="1_e7ev6"]
+[ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/Doors/Heavy Slide Door.tscn" id="2_t3y81"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0f42j"]
+size = Vector3(11.9248705, 3.4294434, 2.8994617)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cy0cm"]
+vertices = PackedVector3Array(-12.000002, 0.02, -13.048173, -22.500002, 0.02, -12.798173, -22.500002, 0.02, -10.548173, -21.750002, 0.02, -10.298173, -11.250002, 0.02, -10.548173, -11.250002, 0.02, -12.798173)
+polygons = [PackedInt32Array(5, 4, 0), PackedInt32Array(0, 4, 3), PackedInt32Array(0, 3, 2), PackedInt32Array(0, 2, 1)]
+cell_height = 0.01
+agent_radius = 0.25
+
+[node name="Bathroom Hall" type="Node3D" unique_id=827366918]
+
+[node name="Bounds" type="Node3D" parent="." unique_id=1292207404]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bounds" unique_id=1656300477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.996317, 1.7382507, -11.707674)
+mesh = SubResource("BoxMesh_0f42j")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=606364298]
+navigation_mesh = SubResource("NavigationMesh_cy0cm")
+
+[node name="FNAF1 Bathroom Hall" parent="NavigationRegion3D" unique_id=333591084 instance=ExtResource("1_e7ev6")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1076285177]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -7.2977724, 4.1383457, -9.0124855)
+light_color = Color(0.7231299, 0.71444046, 0.5555043, 1)
+spot_range = 5.712245
+spot_attenuation = 0.95
+spot_angle = 58.125206
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=612346824]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.6640606, 4.1383457, -12.957458)
+light_color = Color(0.7231299, 0.71444046, 0.5555043, 1)
+spot_range = 5.712245
+spot_attenuation = 0.95
+spot_angle = 58.125206
+
+[node name="Door3" parent="." unique_id=893965554 instance=ExtResource("2_t3y81")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.25, 0, -10.1)
+
+[node name="Door4" parent="." unique_id=1370189790 instance=ExtResource("2_t3y81")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18.25, 0, -13.3)
+
+[node name="Door5" parent="." unique_id=1760200259 instance=ExtResource("2_t3y81")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.75, 0, -13.3)

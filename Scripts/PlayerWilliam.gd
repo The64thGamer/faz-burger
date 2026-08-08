@@ -79,7 +79,7 @@ func _physics_process(delta):
 			var scale = max(speed - drop, 0) / speed
 			velocity.x *= scale
 			velocity.z *= scale
-
+	velocity.y -= 0.9
 	move_and_slide()
 
 	var flat_speed_after = Vector3(velocity.x, 0, velocity.z).length()

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://clntadc308nh8" path="res://Scripts/PlayerWilliam.gd" id="1_bexhn"]
 [ext_resource type="Shader" uid="uid://c1qt2fsc6cg5n" path="res://Perspective.gdshader" id="3_wkftn"]
 [ext_resource type="Texture2D" uid="uid://de763jwdlp7uo" path="res://UI/Cursors/Door.png" id="4_m3clv"]
+[ext_resource type="PackedScene" uid="uid://bewbqjs1jsbvw" path="res://Prefabs/Failsafe Levels/Door End.tscn" id="5_mxnmf"]
 [ext_resource type="Script" uid="uid://hl6qjxxle2mr" path="res://Scripts/MapGenerator.gd" id="5_q4iis"]
 
 [sub_resource type="Environment" id="Environment_cy0cm"]
@@ -17,7 +18,7 @@ fog_depth_end = 50.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cy0cm"]
 shader = ExtResource("3_wkftn")
-shader_parameter/edge_stretch = 0.10000000475
+shader_parameter/edge_stretch = 0.250000011875
 
 [node name="Main Game" type="Node3D" unique_id=922365171]
 
@@ -79,5 +80,8 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4_m3clv")
 
-[node name="Map" type="Node3D" parent="." unique_id=1797693099]
+[node name="Map" type="Node3D" parent="." unique_id=1797693099 groups=["Map"]]
 script = ExtResource("5_q4iis")
+default_door_room = ExtResource("5_mxnmf")
+default_wood_door_room = ExtResource("5_mxnmf")
+default_door_window_room = ExtResource("5_mxnmf")

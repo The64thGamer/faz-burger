@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bewbqjs1jsbvw"]
+
+[ext_resource type="PackedScene" uid="uid://b44o56f5if8f3" path="res://Models/Maps/Door End.glb" id="1_mhlvk"]
+[ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/Doors/Heavy Slide Door.tscn" id="2_x2258"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mhlvk"]
+size = Vector3(1.6186898, 2.9976196, 0.23090076)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cy0cm"]
+vertices = PackedVector3Array(-0.99, 0.02, 3.5018272, -0.99, 0.02, 3.6018271, 0.5, 0.02, 3.6018271, 0.5, 0.02, 3.5018272)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_size = 0.01
+cell_height = 0.01
+agent_radius = 0.0
+
+[node name="Door End" type="Node3D" unique_id=827366918]
+
+[node name="Bounds" type="Node3D" parent="." unique_id=1062158519]
+visible = false
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bounds" unique_id=394567784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.269306, 1.5223389, 3.635991)
+mesh = SubResource("BoxMesh_mhlvk")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=606364298]
+navigation_mesh = SubResource("NavigationMesh_cy0cm")
+
+[node name="Door End" parent="NavigationRegion3D" unique_id=962714388 instance=ExtResource("1_mhlvk")]
+
+[node name="Door2" parent="." unique_id=893965554 instance=ExtResource("2_x2258")]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -0.25, 0, 3.5)

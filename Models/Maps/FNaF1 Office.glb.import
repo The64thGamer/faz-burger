@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://tr1a3bx77h3h"
-path="res://.godot/imported/UCN.glb-fb270f9782b186c6a8360a199e4bc22f.scn"
+uid="uid://dulkaj48rrfv8"
+path="res://.godot/imported/FNaF1 Office.glb-a1e75231b55c80c1994383571882b3c9.scn"
 
 [deps]
 
-source_file="res://Models/Maps/UCN.glb"
-dest_files=["res://.godot/imported/UCN.glb-fb270f9782b186c6a8360a199e4bc22f.scn"]
+source_file="res://Models/Maps/FNaF1 Office.glb"
+dest_files=["res://.godot/imported/FNaF1 Office.glb-a1e75231b55c80c1994383571882b3c9.scn"]
 
 [params]
 
@@ -41,7 +41,7 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "nodes": {
-"PATH:Plane": {
+"PATH:Plane_014": {
 "generate/physics": true
 }
 }

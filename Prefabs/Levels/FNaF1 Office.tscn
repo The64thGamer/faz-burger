@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bbm31r5p8811g"]
+
+[ext_resource type="PackedScene" uid="uid://dulkaj48rrfv8" path="res://Models/Maps/FNaF1 Office.glb" id="1_e2pca"]
+[ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/Doors/Heavy Slide Door.tscn" id="2_xw6j2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_e2pca"]
+size = Vector3(6.1570377, 3.9534912, 6.7494087)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cy0cm"]
+vertices = PackedVector3Array(-1.7, 0.02, -3.0018272, -1.7, 0.02, 2.9981728, 3.55, 0.02, 2.9981728, 3.55, 0.02, -3.0018272)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_height = 0.01
+agent_radius = 0.25
+
+[node name="Ucn" type="Node3D" unique_id=827366918]
+
+[node name="Bounds" type="Node3D" parent="." unique_id=477665881]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bounds" unique_id=757311994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8994398, 2.0002747, 0.004992485)
+mesh = SubResource("BoxMesh_e2pca")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=606364298]
+navigation_mesh = SubResource("NavigationMesh_cy0cm")
+
+[node name="FNaF1 Office" parent="NavigationRegion3D" unique_id=774424728 instance=ExtResource("1_e2pca")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1076285177]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.4303005, 0)
+light_color = Color(1, 0.84000003, 0.7, 1)
+spot_range = 6.095
+spot_attenuation = 0.95
+spot_angle = 75.0
+
+[node name="Door" parent="." unique_id=893965554 instance=ExtResource("2_xw6j2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 3.5)
+
+[node name="Door2" parent="." unique_id=1196070159 instance=ExtResource("2_xw6j2")]
+transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -0.25, 0, -3.5)
