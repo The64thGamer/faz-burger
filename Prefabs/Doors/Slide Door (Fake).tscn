@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c76agnsjg17fy"]
 
-[ext_resource type="Script" uid="uid://bpafajwjcnr4p" path="res://Scripts/Interactables/Door.gd" id="1_qtv5t"]
+[ext_resource type="Script" uid="uid://bpafajwjcnr4p" path="res://Scripts/Interactables/Slide Door.gd" id="1_qtv5t"]
 [ext_resource type="AudioStream" uid="uid://b4vypah53m33i" path="res://Sounds/Door Open.wav" id="2_blnif"]
 [ext_resource type="AudioStream" uid="uid://dg4dphxde84mq" path="res://Sounds/Door Close Start.wav" id="3_kmnyd"]
 [ext_resource type="AudioStream" uid="uid://bmc8pqlgr6nye" path="res://Sounds/Door Error.wav" id="4_v254g"]

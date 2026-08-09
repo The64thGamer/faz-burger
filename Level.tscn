@@ -5,8 +5,10 @@
 [ext_resource type="Shader" uid="uid://c1qt2fsc6cg5n" path="res://Perspective.gdshader" id="3_wkftn"]
 [ext_resource type="Texture2D" uid="uid://de763jwdlp7uo" path="res://UI/Cursors/Door.png" id="4_m3clv"]
 [ext_resource type="Script" uid="uid://eatprbaggaaw" path="res://Scripts/Blink.gd" id="4_mxnmf"]
-[ext_resource type="PackedScene" uid="uid://bewbqjs1jsbvw" path="res://Prefabs/Failsafe Levels/Door End.tscn" id="5_mxnmf"]
+[ext_resource type="PackedScene" uid="uid://bewbqjs1jsbvw" path="res://Prefabs/Failsafe Levels/Brickwall Slide.tscn" id="5_mxnmf"]
 [ext_resource type="Script" uid="uid://hl6qjxxle2mr" path="res://Scripts/MapGenerator.gd" id="5_q4iis"]
+[ext_resource type="Script" uid="uid://cgi5ui6gb0gj8" path="res://Scripts/Door Type.gd" id="7_4eo0i"]
+[ext_resource type="PackedScene" uid="uid://dkv8827fqc30c" path="res://Prefabs/Failsafe Levels/Brickwall Swing.tscn" id="9_86ljf"]
 
 [sub_resource type="Environment" id="Environment_cy0cm"]
 background_mode = 1
@@ -21,6 +23,27 @@ fog_depth_end = 50.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cy0cm"]
 shader = ExtResource("3_wkftn")
 shader_parameter/edge_stretch = 0.30000001425
+
+[sub_resource type="Resource" id="Resource_sbmry"]
+script = ExtResource("7_4eo0i")
+group_name = "Slide Door"
+default_scene = ExtResource("5_mxnmf")
+connects_to = Array[String](["Slide Door", "Swing Door In"])
+metadata/_custom_type_script = "uid://cgi5ui6gb0gj8"
+
+[sub_resource type="Resource" id="Resource_4eo0i"]
+script = ExtResource("7_4eo0i")
+group_name = "Swing Door In"
+default_scene = ExtResource("9_86ljf")
+connects_to = Array[String](["Swing Door Out"])
+metadata/_custom_type_script = "uid://cgi5ui6gb0gj8"
+
+[sub_resource type="Resource" id="Resource_86ljf"]
+script = ExtResource("7_4eo0i")
+group_name = "Swing Door Out"
+default_scene = ExtResource("9_86ljf")
+connects_to = Array[String](["Swing Door In"])
+metadata/_custom_type_script = "uid://cgi5ui6gb0gj8"
 
 [node name="Main Game" type="Node3D" unique_id=922365171]
 
@@ -125,6 +148,4 @@ mouse_filter = 2
 
 [node name="Map" type="Node3D" parent="." unique_id=1797693099 groups=["Map"]]
 script = ExtResource("5_q4iis")
-default_door_room = ExtResource("5_mxnmf")
-default_wood_door_room = ExtResource("5_mxnmf")
-default_door_window_room = ExtResource("5_mxnmf")
+door_types = Array[ExtResource("7_4eo0i")]([SubResource("Resource_sbmry"), SubResource("Resource_4eo0i"), SubResource("Resource_86ljf")])

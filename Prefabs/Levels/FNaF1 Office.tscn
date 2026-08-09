@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbm31r5p8811g"]
 
 [ext_resource type="PackedScene" uid="uid://dulkaj48rrfv8" path="res://Models/Maps/FNaF1 Office.glb" id="1_e2pca"]
-[ext_resource type="PackedScene" uid="uid://c37bilio0kljt" path="res://Prefabs/Doors/Basic Slide Door.tscn" id="2_e2pca"]
+[ext_resource type="PackedScene" uid="uid://c37bilio0kljt" path="res://Prefabs/Doors/Slide Door.tscn" id="2_e2pca"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_e2pca"]
 size = Vector3(6.1570377, 3.9534912, 6.7494087)

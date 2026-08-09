@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bteddm0dv8mmt"]
+
+[ext_resource type="Texture2D" uid="uid://wkwe3ty1lx8a" path="res://Textures/Swinger Color.png" id="1_a8pw3"]
+[ext_resource type="Texture2D" uid="uid://cpsx3q8llumkg" path="res://Textures/Swinger Metallic.png" id="2_5su65"]
+[ext_resource type="Texture2D" uid="uid://wgciuw2y4kj1" path="res://Textures/Swinger Roughness.png" id="3_4mjlt"]
+
+[resource]
+albedo_texture = ExtResource("1_a8pw3")
+metallic = 1.0
+metallic_texture = ExtResource("2_5su65")
+roughness_texture = ExtResource("3_4mjlt")

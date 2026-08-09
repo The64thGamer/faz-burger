@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnaeul81ssoyh"]
 
 [ext_resource type="PackedScene" uid="uid://cxqedspbq8fx" path="res://Models/Maps/FNAF1 Bathroom.glb" id="1_f5g4i"]
-[ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/Doors/Heavy Slide Door.tscn" id="2_s8um8"]
+[ext_resource type="PackedScene" uid="uid://e8okuypvldag" path="res://Prefabs/Doors/Swing Door (In 90).tscn" id="2_f5g4i"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_0f42j"]
 size = Vector3(5.533547, 3.949829, 8.501959)
@@ -42,5 +42,5 @@ spot_range = 5.712245
 spot_attenuation = 0.95
 spot_angle = 82.60774
 
-[node name="Door5" parent="." unique_id=1760200259 instance=ExtResource("2_s8um8")]
+[node name="Swing Door (In 90)" parent="." unique_id=893965554 instance=ExtResource("2_f5g4i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.75, 0, -13.3)

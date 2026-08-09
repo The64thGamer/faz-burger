@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dcr5njvcwcwiq"]
+
+[ext_resource type="Script" uid="uid://chd3uiwastcpx" path="res://Scripts/Interactables/Swing Door.gd" id="1_gv1u3"]
+[ext_resource type="AudioStream" uid="uid://b561vb7i5yrmx" path="res://Sounds/Camera Up.wav" id="2_fdvww"]
+[ext_resource type="AudioStream" uid="uid://c6q3qmbimtho2" path="res://Sounds/Camera Down.wav" id="3_wvwah"]
+[ext_resource type="AudioStream" uid="uid://bdfiv68wl6lmx" path="res://Sounds/Nose Honk.wav" id="4_76l0m"]
+[ext_resource type="PackedScene" uid="uid://oosrl74nwibu" path="res://Models/Doors/Swing Frame.glb" id="5_2rycs"]
+[ext_resource type="AudioStream" uid="uid://b4vypah53m33i" path="res://Sounds/Door Open.wav" id="6_573s4"]
+[ext_resource type="PackedScene" uid="uid://e2kfjw7rhs7w" path="res://Models/Doors/Swing Door.glb" id="7_s87cw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_65kr3"]
+size = Vector3(3.6411133, 3.1, 4.007428)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dp20x"]
+size = Vector3(1.7, 0.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_swdbh"]
+size = Vector3(0.1, 3.1, 0.4)
+
+[node name="Swing Door (In 180)" type="Node3D" unique_id=893965554 groups=["Swing Door In"]]
+script = ExtResource("1_gv1u3")
+closeSpeed = 350.0
+openSpeed = 450.0
+openSound = ExtResource("2_fdvww")
+closeSound = ExtResource("3_wvwah")
+thudSound = ExtResource("4_76l0m")
+
+[node name="Swing Frame" parent="." unique_id=1651294301 instance=ExtResource("5_2rycs")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Hinge" type="Node3D" parent="." unique_id=1287858408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78270674, 1.4664325, -0.22760753)
+
+[node name="AudioC" type="AudioStreamPlayer3D" parent="Hinge" unique_id=519283589]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.78270674, 0.033567548, 0.22760753)
+stream = ExtResource("6_573s4")
+
+[node name="AudioA" type="AudioStreamPlayer3D" parent="Hinge" unique_id=566022532]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.78270674, 0.033567548, 0.22760753)
+stream = ExtResource("6_573s4")
+
+[node name="Swing Door" parent="Hinge" unique_id=859201075 instance=ExtResource("7_s87cw")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.78270674, -1.4664325, 0.22760753)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=672571803]
+collision_layer = 256
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2036164288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028076172, 1.55, 0.29532796)
+shape = SubResource("BoxShape3D_65kr3")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=2076161323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+gizmo_extents = 1.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1298938689]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1646497312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_dp20x")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=780737089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+shape = SubResource("BoxShape3D_dp20x")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=307286116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.55, 0)
+shape = SubResource("BoxShape3D_swdbh")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=927526516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.55, 0)
+shape = SubResource("BoxShape3D_swdbh")
+
+[connection signal="body_entered" from="Area3D" to="." method="addBody"]
+[connection signal="body_exited" from="Area3D" to="." method="removeBody"]

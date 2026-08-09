@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://bqv3lqxox5e4y"]
+[gd_scene format=3 uid="uid://c37bilio0kljt"]
 
-[ext_resource type="Script" uid="uid://bpafajwjcnr4p" path="res://Scripts/Interactables/Door.gd" id="1_dtb17"]
-[ext_resource type="AudioStream" uid="uid://b4vypah53m33i" path="res://Sounds/Door Open.wav" id="2_2w1nr"]
-[ext_resource type="AudioStream" uid="uid://dg4dphxde84mq" path="res://Sounds/Door Close Start.wav" id="3_swdbh"]
-[ext_resource type="AudioStream" uid="uid://bmc8pqlgr6nye" path="res://Sounds/Door Error.wav" id="4_uhhgq"]
-[ext_resource type="AudioStream" uid="uid://cx2e57783jcsi" path="res://Sounds/Door Close End.wav" id="5_jvcho"]
-[ext_resource type="PackedScene" uid="uid://e6ro3e1fmdgl" path="res://Models/Doors/Slide Frame.glb" id="6_swdbh"]
-[ext_resource type="PackedScene" uid="uid://bup8c8hb3gs2s" path="res://Models/Doors/Heavy Door.glb" id="7_uhhgq"]
+[ext_resource type="Script" uid="uid://bpafajwjcnr4p" path="res://Scripts/Interactables/Slide Door.gd" id="1_ie715"]
+[ext_resource type="AudioStream" uid="uid://b4vypah53m33i" path="res://Sounds/Door Open.wav" id="2_1n0a4"]
+[ext_resource type="AudioStream" uid="uid://dg4dphxde84mq" path="res://Sounds/Door Close Start.wav" id="3_mydo5"]
+[ext_resource type="AudioStream" uid="uid://bmc8pqlgr6nye" path="res://Sounds/Door Error.wav" id="4_aog5h"]
+[ext_resource type="AudioStream" uid="uid://cx2e57783jcsi" path="res://Sounds/Door Close End.wav" id="5_vhcea"]
+[ext_resource type="PackedScene" uid="uid://doaot5tv3uetw" path="res://Models/Doors/Basic Slide Frame.glb" id="6_ie715"]
+[ext_resource type="PackedScene" uid="uid://r1vyjodgkvya" path="res://Models/Doors/BasicDoor.glb" id="7_1n0a4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cy0cm"]
 size = Vector3(1.6, 3, 0.1)
@@ -20,18 +20,18 @@ size = Vector3(1.7, 0.1, 0.4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_swdbh"]
 size = Vector3(0.1, 3.1, 0.4)
 
-[node name="Heavy Slide Door" type="Node3D" unique_id=893965554 groups=["Door", "Interactables"]]
-script = ExtResource("1_dtb17")
+[node name="Basic Slide Door" type="Node3D" unique_id=893965554 groups=["Interactables", "Slide Door"]]
+script = ExtResource("1_ie715")
 lowPosition = 0.0
 highPosition = 2.92
-openSound = ExtResource("2_2w1nr")
-closeSound = ExtResource("3_swdbh")
-errorSound = ExtResource("4_uhhgq")
-thudSound = ExtResource("5_jvcho")
+openSound = ExtResource("2_1n0a4")
+closeSound = ExtResource("3_mydo5")
+errorSound = ExtResource("4_aog5h")
+thudSound = ExtResource("5_vhcea")
 
-[node name="Slide Frame" parent="." unique_id=461025781 instance=ExtResource("6_swdbh")]
+[node name="Basic Slide Frame" parent="." unique_id=1620399956 instance=ExtResource("6_ie715")]
 
-[node name="Mesh" parent="." unique_id=230126142 instance=ExtResource("7_uhhgq")]
+[node name="Mesh" parent="." unique_id=362821733 instance=ExtResource("7_1n0a4")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Mesh" unique_id=1262451134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -41,15 +41,15 @@ shape = SubResource("BoxShape3D_cy0cm")
 
 [node name="AudioB" type="AudioStreamPlayer3D" parent="Mesh" unique_id=1204147412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-stream = ExtResource("2_2w1nr")
+stream = ExtResource("2_1n0a4")
 
 [node name="AudioC" type="AudioStreamPlayer3D" parent="Mesh" unique_id=519283589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-stream = ExtResource("2_2w1nr")
+stream = ExtResource("2_1n0a4")
 
 [node name="AudioA" type="AudioStreamPlayer3D" parent="Mesh" unique_id=566022532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-stream = ExtResource("2_2w1nr")
+stream = ExtResource("2_1n0a4")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=672571803]
 collision_layer = 256
@@ -79,3 +79,19 @@ shape = SubResource("BoxShape3D_swdbh")
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=927526516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.55, 0)
 shape = SubResource("BoxShape3D_swdbh")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=547747938]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.9620306, 0.18125436)
+light_color = Color(1, 0.32, 0.32, 1)
+spot_range = 2.8886802
+spot_attenuation = 1.38
+spot_angle = 12.69
+spot_angle_attenuation = 0.049036395
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1602244]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.9620306, -0.17381944)
+light_color = Color(1, 0.32, 0.32, 1)
+spot_range = 2.8886802
+spot_attenuation = 1.38
+spot_angle = 12.69
+spot_angle_attenuation = 0.049036395

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bfynuuly0nb4a"]
 
 [ext_resource type="PackedScene" uid="uid://b2jvqpvis2ugl" path="res://Models/Maps/FNaF1 Office Showroom.glb" id="1_6lr5v"]
-[ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/Doors/Heavy Slide Door.tscn" id="3_2p416"]
-[ext_resource type="PackedScene" uid="uid://c76agnsjg17fy" path="res://Prefabs/Doors/FAKE Basic Slide Door.tscn" id="3_6lr5v"]
+[ext_resource type="PackedScene" uid="uid://c76agnsjg17fy" path="res://Prefabs/Doors/Slide Door (Fake).tscn" id="3_6lr5v"]
+[ext_resource type="PackedScene" uid="uid://dcr5njvcwcwiq" path="res://Prefabs/Doors/Swing Door (In 180).tscn" id="4_sbmry"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_cb3f7"]
 size = Vector3(12.361234, 3.370819, 2.8956041)
@@ -54,21 +54,6 @@ mesh = SubResource("BoxMesh_7xwxr")
 navigation_mesh = SubResource("NavigationMesh_cy0cm")
 
 [node name="FNaF1 Office Showroom" parent="NavigationRegion3D" unique_id=1831292623 instance=ExtResource("1_6lr5v")]
-
-[node name="Door" parent="." unique_id=1648613483 instance=ExtResource("3_2p416")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.25, 0, 10.1)
-
-[node name="Door2" parent="." unique_id=752298883 instance=ExtResource("3_2p416")]
-transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, -24.1, 0, -8.25)
-
-[node name="Door5" parent="." unique_id=20453141 instance=ExtResource("3_2p416")]
-transform = Transform3D(-0.9999999, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.9999999, -21.257, 0, -10.1)
-
-[node name="Door7" parent="." unique_id=1851307120 instance=ExtResource("3_2p416")]
-transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -6.25, 0, 6.7)
-
-[node name="Door6" parent="." unique_id=155213895 instance=ExtResource("3_2p416")]
-transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, -9.9, 0, -8.25)
 
 [node name="Basic Slide Door2" parent="." unique_id=893965554 instance=ExtResource("3_6lr5v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 3.5)
@@ -123,3 +108,18 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3
 light_color = Color(0.65406907, 0.32445085, 0.1953646, 1)
 spot_range = 5.3184114
 spot_angle = 62.75
+
+[node name="Swing Door" parent="." unique_id=500178294 instance=ExtResource("4_sbmry")]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -6.25, 0, 6.7)
+
+[node name="Swing Door2" parent="." unique_id=328364049 instance=ExtResource("4_sbmry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.25, 0, 10.1)
+
+[node name="Swing Door3" parent="." unique_id=1272209143 instance=ExtResource("4_sbmry")]
+transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, -24.1, 0, -8.25)
+
+[node name="Swing Door4" parent="." unique_id=456316435 instance=ExtResource("4_sbmry")]
+transform = Transform3D(-0.9999999, 0, 1.5099579e-07, 0, 1, 0, -1.5099579e-07, 0, -0.9999999, -21.257, 0, -10.1)
+
+[node name="Swing Door5" parent="." unique_id=1883077130 instance=ExtResource("4_sbmry")]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, -9.9, 0, -8.25)

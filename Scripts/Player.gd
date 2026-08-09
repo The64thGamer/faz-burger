@@ -25,11 +25,14 @@ var shakePosition = Vector3.ZERO
 var cursor_textures := {
 	"Attack": preload("res://UI/Cursors/Attack.png"),
 	"Closet": preload("res://UI/Cursors/Closet.png"),
-	"Door": preload("res://UI/Cursors/Door.png"),
+	"Fake Closet": preload("res://UI/Cursors/Closet.png"),
+	"Slide Door": preload("res://UI/Cursors/Door.png"),
 	"Fake Door": preload("res://UI/Cursors/Door.png"),
 	"Light": preload("res://UI/Cursors/Light.png"),
 	"Vent": preload("res://UI/Cursors/Vent.png"),
-	"WoodDoor": preload("res://UI/Cursors/WoodDoor.png")
+	"Fake Vent": preload("res://UI/Cursors/Vent.png"),
+	"Wood Door": preload("res://UI/Cursors/WoodDoor.png"),
+	"Fake Wood Door": preload("res://UI/Cursors/WoodDoor.png")
 }
 
 func _ready() -> void:

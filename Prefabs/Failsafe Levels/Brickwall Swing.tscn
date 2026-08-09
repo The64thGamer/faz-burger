@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dkv8827fqc30c"]
+
+[ext_resource type="PackedScene" uid="uid://dd5l0alkydvhq" path="res://Models/Maps/Brick Wall.glb" id="1_udui8"]
+[ext_resource type="PackedScene" uid="uid://rxa2huvjvmkp" path="res://Prefabs/Doors/Swing Door (Out 90).tscn" id="2_udui8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mhlvk"]
+size = Vector3(1.6186898, 3.3100662, 0.7493615)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cy0cm"]
+vertices = PackedVector3Array(-0.99, 0.02, 3.5018272, -0.99, 0.02, 3.6018271, 0.5, 0.02, 3.6018271, 0.5, 0.02, 3.5018272)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_size = 0.01
+cell_height = 0.01
+agent_radius = 0.0
+
+[node name="Brick Wall Slide" type="Node3D" unique_id=827366918]
+
+[node name="Bounds" type="Node3D" parent="." unique_id=1062158519]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bounds" unique_id=394567784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.269306, 1.6785622, 3.8952215)
+mesh = SubResource("BoxMesh_mhlvk")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=606364298]
+navigation_mesh = SubResource("NavigationMesh_cy0cm")
+
+[node name="Brick Wall" parent="NavigationRegion3D" unique_id=1406375794 instance=ExtResource("1_udui8")]
+
+[node name="Swing Door (Out 90)" parent="." unique_id=893965554 instance=ExtResource("2_udui8")]
+transform = Transform3D(-0.9999999, 0, -1.5099579e-07, 0, 1, 0, 1.5099579e-07, 0, -0.9999999, -0.25, 0, 3.5)
