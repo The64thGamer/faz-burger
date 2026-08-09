@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://do445nxv8jbt0"]
+
+[ext_resource type="Texture2D" uid="uid://4aoruuge7aqt" path="res://Textures/Doorey Color.png" id="1_spokn"]
+[ext_resource type="Texture2D" uid="uid://s66naqxdj4js" path="res://Textures/Doorey Metallic.png" id="2_608th"]
+[ext_resource type="Texture2D" uid="uid://bom7ybr27gjoy" path="res://Textures/Doorey Roughness.png" id="3_wnwe8"]
+
+[resource]
+albedo_texture = ExtResource("1_spokn")
+metallic = 1.0
+metallic_texture = ExtResource("2_608th")
+roughness_texture = ExtResource("3_wnwe8")

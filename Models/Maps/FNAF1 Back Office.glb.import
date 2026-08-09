@@ -40,6 +40,13 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"Checker White": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials/Checker BW.tres",
+"use_external/path": "uid://yj60c8kgil8e"
+}
+},
 "nodes": {
 "PATH:Plane_004": {
 "generate/physics": true

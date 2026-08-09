@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b2jvqpvis2ugl" path="res://Models/Maps/FNaF1 Office Showroom.glb" id="1_6lr5v"]
 [ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/Doors/Heavy Slide Door.tscn" id="3_2p416"]
-[ext_resource type="PackedScene" uid="uid://cyba8clml7rra" path="res://Prefabs/Doors/FAKE Heavy Slide Door.tscn" id="4_sbmry"]
+[ext_resource type="PackedScene" uid="uid://c76agnsjg17fy" path="res://Prefabs/Doors/FAKE Basic Slide Door.tscn" id="3_6lr5v"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_cb3f7"]
 size = Vector3(12.361234, 3.370819, 2.8956041)
@@ -55,21 +55,6 @@ navigation_mesh = SubResource("NavigationMesh_cy0cm")
 
 [node name="FNaF1 Office Showroom" parent="NavigationRegion3D" unique_id=1831292623 instance=ExtResource("1_6lr5v")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1076285177]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.4303005, 0)
-light_color = Color(1, 0.84000003, 0.7, 1)
-spot_range = 6.095
-spot_attenuation = 0.95
-spot_angle = 75.0
-
-[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1910650725]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -17.869827, 4.905342, 0)
-light_color = Color(1, 0.84000003, 0.7, 1)
-shadow_enabled = true
-spot_range = 17.64404
-spot_attenuation = 0.95
-spot_angle = 85.06741
-
 [node name="Door" parent="." unique_id=1648613483 instance=ExtResource("3_2p416")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.25, 0, 10.1)
 
@@ -85,8 +70,56 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -6.25, 0, 6.7
 [node name="Door6" parent="." unique_id=155213895 instance=ExtResource("3_2p416")]
 transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, -9.9, 0, -8.25)
 
-[node name="Heavy Slide Door" parent="." unique_id=1802181668 instance=ExtResource("4_sbmry")]
+[node name="Basic Slide Door2" parent="." unique_id=893965554 instance=ExtResource("3_6lr5v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 3.5)
 
-[node name="Heavy Slide Door2" parent="." unique_id=1865246308 instance=ExtResource("4_sbmry")]
+[node name="Basic Slide Door" parent="." unique_id=494206428 instance=ExtResource("3_6lr5v")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.25, 0, -3.5)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=188256087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9295654, 3.1335373, -5.657257)
+light_color = Color(0.25159907, 0.3037654, 0.37680843, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=294266623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49230957, 3.1335373, 2.720932)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=2046775365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49230957, 3.1335373, -2.7176666)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1983256937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9295654, 3.1335373, 4.6815796)
+light_color = Color(0.25159907, 0.3037654, 0.37680843, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="." unique_id=42831427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.312378, 3.1335373, 0.7562866)
+light_color = Color(0.25159907, 0.3037654, 0.37680843, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=316369160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.373169, 3.1335373, 4.6815796)
+light_color = Color(0.56823134, 0.5628042, 0.47766316, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1484478248]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.657936, -0.11097145)
+light_color = Color(0.65406907, 0.32445085, 0.1953646, 1)
+spot_range = 5.3184114
+spot_angle = 62.75

@@ -40,6 +40,23 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"Checker Blue": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials/Checker Blue.tres",
+"use_external/path": "uid://ledadnxyuuq7"
+},
+"Checker BlueRed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials/Checker BlueRed.tres",
+"use_external/path": "uid://cym43lubbiked"
+},
+"Checker White": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials/Checker BW.tres",
+"use_external/path": "uid://yj60c8kgil8e"
+}
+},
 "nodes": {
 "PATH:Plane_002": {
 "generate/physics": true

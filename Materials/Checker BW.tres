@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://yj60c8kgil8e"]
+
+[ext_resource type="Texture2D" uid="uid://7fxqc07etg0w" path="res://Textures/Checker BW.png" id="1_vsg3n"]
+[ext_resource type="Texture2D" uid="uid://ja34mjdshiyv" path="res://Textures/Checker BW Rough.png" id="2_4uugo"]
+
+[resource]
+albedo_texture = ExtResource("1_vsg3n")
+roughness_texture = ExtResource("2_4uugo")

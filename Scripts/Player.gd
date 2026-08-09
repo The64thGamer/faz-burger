@@ -1,6 +1,8 @@
 extends CharacterBody3D
+class_name Player
 
-@onready var cursor : TextureRect = $UI/Cursor
+@onready var cursor : TextureRect = $"Cam Pivot/Camera3D/CanvasLayer2/UI/Cursor"
+@onready var camera : Camera3D = $"Cam Pivot/Camera3D"
 
 const WALK_SPEED = 3.0
 const SPRINT_SPEED = 6.0
@@ -14,14 +16,17 @@ const INTERACT_DISTANCE = 5.0
 var move_time := 0.0
 var release_timer := 0.0
 var target_speed := WALK_SPEED
-
 var wants_to_interact := false
 
-# Preload cursor textures into a dictionary mapped to group names
+var shakeTimer = 0
+var shakeIntensity = 0
+var shakePosition = Vector3.ZERO
+
 var cursor_textures := {
 	"Attack": preload("res://UI/Cursors/Attack.png"),
 	"Closet": preload("res://UI/Cursors/Closet.png"),
 	"Door": preload("res://UI/Cursors/Door.png"),
+	"Fake Door": preload("res://UI/Cursors/Door.png"),
 	"Light": preload("res://UI/Cursors/Light.png"),
 	"Vent": preload("res://UI/Cursors/Vent.png"),
 	"WoodDoor": preload("res://UI/Cursors/WoodDoor.png")
@@ -42,6 +47,21 @@ func _unhandled_input(event):
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func startShake(time:float,intensity:float,globalPosition:Vector3) -> void:
+	shakeTimer = time
+	shakeIntensity = intensity
+	shakePosition = globalPosition
+
+func _process(delta: float) -> void:
+	if shakeTimer > 0:
+		shakeTimer -= delta
+		camera.position = Vector3(getRandShake(),getRandShake(),getRandShake())
+	else:
+		camera.position = Vector3.ZERO
+
+func getRandShake() -> float:
+	return ((randf() * 2.0)-1.0) * lerp(0.0,shakeIntensity,shakeTimer) * lerp(1.0,0.0,global_position.distance_to(shakePosition) * .1)
 
 func _physics_process(delta):
 	_update_cursor()
@@ -95,10 +115,6 @@ func _get_interactable() -> Node:
 	if not space_state:
 		return null
 
-	var camera = get_viewport().get_camera_3d()
-	if not camera:
-		return null
-
 	var origin = camera.global_position
 	var end = origin + (-camera.global_transform.basis.z * INTERACT_DISTANCE)
 
@@ -145,3 +161,4 @@ func _update_cursor() -> void:
 	else:
 		cursor.visible = false
 		cursor.texture = null
+		

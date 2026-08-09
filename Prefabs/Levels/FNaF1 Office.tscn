@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbm31r5p8811g"]
 
 [ext_resource type="PackedScene" uid="uid://dulkaj48rrfv8" path="res://Models/Maps/FNaF1 Office.glb" id="1_e2pca"]
-[ext_resource type="PackedScene" uid="uid://bqv3lqxox5e4y" path="res://Prefabs/Doors/Heavy Slide Door.tscn" id="2_xw6j2"]
+[ext_resource type="PackedScene" uid="uid://c37bilio0kljt" path="res://Prefabs/Doors/Basic Slide Door.tscn" id="2_e2pca"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_e2pca"]
 size = Vector3(6.1570377, 3.9534912, 6.7494087)
@@ -26,15 +26,28 @@ navigation_mesh = SubResource("NavigationMesh_cy0cm")
 
 [node name="FNaF1 Office" parent="NavigationRegion3D" unique_id=774424728 instance=ExtResource("1_e2pca")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1076285177]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.4303005, 0)
-light_color = Color(1, 0.84000003, 0.7, 1)
-spot_range = 6.095
-spot_attenuation = 0.95
-spot_angle = 75.0
+[node name="Basic Slide Door" parent="." unique_id=893965554 instance=ExtResource("2_e2pca")]
+transform = Transform3D(-0.99999994, 0, 1.5099579e-07, 0, 1, 0, -1.5099579e-07, 0, -0.99999994, -0.25, 0, -3.5)
 
-[node name="Door" parent="." unique_id=893965554 instance=ExtResource("2_xw6j2")]
+[node name="Basic Slide Door2" parent="." unique_id=1434649103 instance=ExtResource("2_e2pca")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 3.5)
 
-[node name="Door2" parent="." unique_id=1196070159 instance=ExtResource("2_xw6j2")]
-transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -0.25, 0, -3.5)
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=595010052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24230957, 3.1335373, 2.805336)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=849330852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24230957, 3.1335373, -2.6332626)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=2099895924]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.25, 3.657936, -0.02656746)
+light_color = Color(0.65406907, 0.32445085, 0.1953646, 1)
+spot_range = 5.3184114
+spot_angle = 62.75

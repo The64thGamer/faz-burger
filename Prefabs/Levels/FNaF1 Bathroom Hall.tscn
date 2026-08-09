@@ -26,19 +26,19 @@ navigation_mesh = SubResource("NavigationMesh_cy0cm")
 
 [node name="FNAF1 Bathroom Hall" parent="NavigationRegion3D" unique_id=333591084 instance=ExtResource("1_e7ev6")]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1076285177]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -7.2977724, 4.1383457, -9.0124855)
-light_color = Color(0.7231299, 0.71444046, 0.5555043, 1)
-spot_range = 5.712245
-spot_attenuation = 0.95
-spot_angle = 58.125206
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1202395852]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -18.281818, 2.7143595, -11.932345)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=612346824]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.6640606, 4.1383457, -12.957458)
-light_color = Color(0.7231299, 0.71444046, 0.5555043, 1)
-spot_range = 5.712245
-spot_attenuation = 0.95
-spot_angle = 58.125206
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=341581433]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -18.281818, 2.7143595, -11.932345)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
 
 [node name="Door3" parent="." unique_id=893965554 instance=ExtResource("2_t3y81")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.25, 0, -10.1)

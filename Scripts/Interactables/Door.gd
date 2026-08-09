@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 @export var lowPosition : float = 1.5
 @export var highPosition : float = 4.5
 @export var closeSpeed : float = 20
@@ -45,8 +45,6 @@ func openDoor() -> void:
 	soundPlayerA.play()
 	animating = true
 	
-
-	
 func closeDoor() -> void:
 	print("Door '" + name + "' Closed")
 	open = false
@@ -79,5 +77,6 @@ func _process(delta: float) -> void:
 				cooldown = closeCooldown
 				soundPlayerC.stream = thudSound
 				soundPlayerC.play()
+				(get_tree().get_first_node_in_group("Player") as Player).startShake(0.2,0.2,global_position)
 			else:
 				cooldown -= delta

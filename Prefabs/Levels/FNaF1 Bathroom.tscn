@@ -29,6 +29,7 @@ navigation_mesh = SubResource("NavigationMesh_cy0cm")
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1076285177]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -14.812637, 3.8630805, -19.385908)
 light_color = Color(0.7231299, 0.71444046, 0.5555043, 1)
+shadow_enabled = true
 spot_range = 5.712245
 spot_attenuation = 0.95
 spot_angle = 58.125206
@@ -36,6 +37,7 @@ spot_angle = 58.125206
 [node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=612346824]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -15.699322, 2.8076212, -14.286952)
 light_color = Color(0.7231299, 0.71444046, 0.5555043, 1)
+shadow_enabled = true
 spot_range = 5.712245
 spot_attenuation = 0.95
 spot_angle = 82.60774

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cifyp31jim07j"]
 
-[ext_resource type="Script" uid="uid://clntadc308nh8" path="res://Scripts/PlayerWilliam.gd" id="1_bexhn"]
+[ext_resource type="Script" uid="uid://clntadc308nh8" path="res://Scripts/Player.gd" id="1_bexhn"]
+[ext_resource type="PackedScene" uid="uid://bxu3sk6w2k6fv" path="res://Prefabs/Animatronic.tscn" id="1_mxnmf"]
 [ext_resource type="Shader" uid="uid://c1qt2fsc6cg5n" path="res://Perspective.gdshader" id="3_wkftn"]
 [ext_resource type="Texture2D" uid="uid://de763jwdlp7uo" path="res://UI/Cursors/Door.png" id="4_m3clv"]
+[ext_resource type="Script" uid="uid://eatprbaggaaw" path="res://Scripts/Blink.gd" id="4_mxnmf"]
 [ext_resource type="PackedScene" uid="uid://bewbqjs1jsbvw" path="res://Prefabs/Failsafe Levels/Door End.tscn" id="5_mxnmf"]
 [ext_resource type="Script" uid="uid://hl6qjxxle2mr" path="res://Scripts/MapGenerator.gd" id="5_q4iis"]
 
@@ -18,12 +20,14 @@ fog_depth_end = 50.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cy0cm"]
 shader = ExtResource("3_wkftn")
-shader_parameter/edge_stretch = 0.250000011875
+shader_parameter/edge_stretch = 0.30000001425
 
 [node name="Main Game" type="Node3D" unique_id=922365171]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=578354011]
 environment = SubResource("Environment_cy0cm")
+
+[node name="Animatronic" parent="." unique_id=842666213 instance=ExtResource("1_mxnmf")]
 
 [node name="PlayerWilliam" type="CharacterBody3D" parent="." unique_id=1278395121 groups=["Player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6321108, 0, 0)
@@ -40,19 +44,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6263638, 0)
 
 [node name="Camera3D" type="Camera3D" parent="PlayerWilliam/Cam Pivot" unique_id=1081712972]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="PlayerWilliam/Cam Pivot/Camera3D" unique_id=1547021250]
-layer = 10
+[node name="CanvasLayer2" type="CanvasLayer" parent="PlayerWilliam/Cam Pivot/Camera3D" unique_id=766533109]
+layer = 20
 
-[node name="ColorRect" type="ColorRect" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer" unique_id=1805518652]
-material = SubResource("ShaderMaterial_cy0cm")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="UI" type="Control" parent="PlayerWilliam" unique_id=967038169]
+[node name="UI" type="Control" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer2" unique_id=967038169]
 z_index = 30
 layout_mode = 3
 anchors_preset = 15
@@ -62,7 +57,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Cursor" type="TextureRect" parent="PlayerWilliam/UI" unique_id=908778399]
+[node name="Cursor" type="TextureRect" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer2/UI" unique_id=908778399]
 texture_filter = 1
 texture_repeat = 1
 layout_mode = 1
@@ -79,6 +74,54 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4_m3clv")
+
+[node name="Blink" type="Control" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer2/UI" unique_id=563208319]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_mxnmf")
+
+[node name="ProgressBar" type="ProgressBar" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer2/UI/Blink" unique_id=1375647603]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+max_value = 1.0
+step = 0.1
+value = 1.0
+show_percentage = false
+
+[node name="Blink" type="ColorRect" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer2/UI/Blink" unique_id=1792325050]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="PlayerWilliam/Cam Pivot/Camera3D" unique_id=1547021250]
+
+[node name="ColorRect" type="ColorRect" parent="PlayerWilliam/Cam Pivot/Camera3D/CanvasLayer" unique_id=1805518652]
+material = SubResource("ShaderMaterial_cy0cm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Map" type="Node3D" parent="." unique_id=1797693099 groups=["Map"]]
 script = ExtResource("5_q4iis")
