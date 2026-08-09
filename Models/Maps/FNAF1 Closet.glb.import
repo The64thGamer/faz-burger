@@ -45,6 +45,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Materials/Checker Blue.tres",
 "use_external/path": "uid://ledadnxyuuq7"
+},
+"Wall Black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials/Wall Black.tres",
+"use_external/path": "uid://dlducuqrvigjv"
 }
 },
 "nodes": {

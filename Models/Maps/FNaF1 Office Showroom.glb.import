@@ -55,6 +55,11 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://Materials/Checker BW.tres",
 "use_external/path": "uid://yj60c8kgil8e"
+},
+"Wall Red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Materials/Wall Red.tres",
+"use_external/path": "uid://dnaf15amd5q32"
 }
 },
 "nodes": {

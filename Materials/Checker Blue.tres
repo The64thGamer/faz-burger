@@ -6,3 +6,4 @@
 [resource]
 albedo_texture = ExtResource("1_a420f")
 roughness_texture = ExtResource("2_qnwar")
+texture_filter = 5

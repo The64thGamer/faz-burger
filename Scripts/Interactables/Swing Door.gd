@@ -5,6 +5,7 @@ extends Node3D
 @export var openSound : AudioStream
 @export var closeSound : AudioStream
 @export var thudSound : AudioStream
+@export var creakSound : AudioStream
 
 var open : bool = false
 var animating : bool = false
@@ -14,7 +15,6 @@ var bodies : int = 0
 
 @onready var door : Node3D = $Hinge
 @onready var soundPlayerA : AudioStreamPlayer3D = $Hinge/AudioA
-@onready var soundPlayerC : AudioStreamPlayer3D = $Hinge/AudioC
 
 func interact() -> void:
 	if open:
@@ -47,7 +47,7 @@ func openDoor() -> void:
 func closeDoor() -> void:
 	print("Door '" + name + "' Closed")
 	open = false
-	soundPlayerA.stream = closeSound
+	soundPlayerA.stream = creakSound
 	soundPlayerA.play()
 	animating = true
 
@@ -56,13 +56,17 @@ func _process(delta: float) -> void:
 		if animating:
 			door.rotation_degrees.y = max(swingAngle, door.rotation_degrees.y - (delta * openSpeed))
 		if door.rotation_degrees.y <= swingAngle:
+			if animating:
+				soundPlayerA.stream = thudSound
+				soundPlayerA.play()
 			animating = false
-			soundPlayerC.stream = thudSound
-			soundPlayerC.play()
+			
 	else:
 		if animating:
 			door.rotation_degrees.y = min(0, door.rotation_degrees.y + (delta * closeSpeed))
 		if door.rotation_degrees.y >= 0:
+			if animating:
+				soundPlayerA.stream = closeSound
+				soundPlayerA.play()
 			animating = false
-			soundPlayerC.stream = thudSound
-			soundPlayerC.play()
+			

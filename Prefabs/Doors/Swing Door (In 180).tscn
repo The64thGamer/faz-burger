@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://dcr5njvcwcwiq"]
 
 [ext_resource type="Script" uid="uid://chd3uiwastcpx" path="res://Scripts/Interactables/Swing Door.gd" id="1_gv1u3"]
-[ext_resource type="AudioStream" uid="uid://b561vb7i5yrmx" path="res://Sounds/Camera Up.wav" id="2_fdvww"]
-[ext_resource type="AudioStream" uid="uid://c6q3qmbimtho2" path="res://Sounds/Camera Down.wav" id="3_wvwah"]
-[ext_resource type="AudioStream" uid="uid://bdfiv68wl6lmx" path="res://Sounds/Nose Honk.wav" id="4_76l0m"]
+[ext_resource type="AudioStream" uid="uid://o6mqhjryehsg" path="res://Sounds/Swing Door Open.wav" id="2_fdvww"]
+[ext_resource type="AudioStream" uid="uid://bk81blnmxwg2j" path="res://Sounds/Swing Door Close.wav" id="3_wvwah"]
+[ext_resource type="AudioStream" uid="uid://bkahp11pdke10" path="res://Sounds/Swing Door Thud.wav" id="4_76l0m"]
 [ext_resource type="PackedScene" uid="uid://oosrl74nwibu" path="res://Models/Doors/Swing Frame.glb" id="5_2rycs"]
+[ext_resource type="AudioStream" uid="uid://dwlscw2oktggy" path="res://Sounds/Swing Door Creak.wav" id="5_573s4"]
 [ext_resource type="AudioStream" uid="uid://b4vypah53m33i" path="res://Sounds/Door Open.wav" id="6_573s4"]
 [ext_resource type="PackedScene" uid="uid://e2kfjw7rhs7w" path="res://Models/Doors/Swing Door.glb" id="7_s87cw"]
 
@@ -24,16 +25,13 @@ openSpeed = 450.0
 openSound = ExtResource("2_fdvww")
 closeSound = ExtResource("3_wvwah")
 thudSound = ExtResource("4_76l0m")
+creakSound = ExtResource("5_573s4")
 
 [node name="Swing Frame" parent="." unique_id=1651294301 instance=ExtResource("5_2rycs")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="Hinge" type="Node3D" parent="." unique_id=1287858408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78270674, 1.4664325, -0.22760753)
-
-[node name="AudioC" type="AudioStreamPlayer3D" parent="Hinge" unique_id=519283589]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.78270674, 0.033567548, 0.22760753)
-stream = ExtResource("6_573s4")
 
 [node name="AudioA" type="AudioStreamPlayer3D" parent="Hinge" unique_id=566022532]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.78270674, 0.033567548, 0.22760753)
