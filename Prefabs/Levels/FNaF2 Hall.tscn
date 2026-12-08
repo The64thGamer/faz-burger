@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bltl1c8jbyn4"]
+
+[ext_resource type="PackedScene" uid="uid://b7havnstnsldn" path="res://Models/Maps/FNaF2 Hall.glb" id="1_7omc4"]
+[ext_resource type="PackedScene" uid="uid://dcr5njvcwcwiq" path="res://Prefabs/Doors/Swing Door (In 180).tscn" id="2_c4u4w"]
+[ext_resource type="PackedScene" uid="uid://e8okuypvldag" path="res://Prefabs/Doors/Swing Door (In 90).tscn" id="3_pdgt3"]
+[ext_resource type="PackedScene" uid="uid://rxa2huvjvmkp" path="res://Prefabs/Doors/Swing Door (Out 90).tscn" id="4_bpxoi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c4u4w"]
+size = Vector3(7.892414, 5.899719, 9.876064)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e2pca"]
+size = Vector3(13.447584, 3.9534912, 3.9212518)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pdgt3"]
+size = Vector3(3.914011, 3.9534912, 14.896206)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cy0cm"]
+vertices = PackedVector3Array(-2.750001, 0.02, 1.7518272, -2.750001, 0.02, -1.7481728, -3.250001, 0.02, -1.9981728, -10.500001, 0.02, -4.4981728, -10.500001, 0.02, 4.7518272, -3.250001, 0.02, 2.0018272, -3.250001, 0.02, 4.7518272, -3.250001, 0.02, -4.4981728, 14.249999, 0.02, -3.7481728, 10.999999, 0.02, -3.7481728, 10.999999, 0.02, -1.9981728, 10.499999, 0.02, -1.7481728, 10.499999, 0.02, 1.7518272, 10.999999, 0.02, 2.0018272, 10.999999, 0.02, 10.501827, 14.249999, 0.02, 10.501827)
+polygons = [PackedInt32Array(0, 5, 1), PackedInt32Array(1, 5, 2), PackedInt32Array(2, 5, 3), PackedInt32Array(3, 5, 4), PackedInt32Array(5, 6, 4), PackedInt32Array(3, 7, 2), PackedInt32Array(10, 9, 8), PackedInt32Array(11, 10, 12), PackedInt32Array(12, 10, 13), PackedInt32Array(14, 13, 15), PackedInt32Array(15, 13, 8), PackedInt32Array(13, 10, 8), PackedInt32Array(11, 12, 1), PackedInt32Array(1, 12, 0)]
+cell_height = 0.01
+agent_radius = 0.25
+
+[node name="Ucn" type="Node3D" unique_id=827366918]
+
+[node name="Bounds" type="Node3D" parent="." unique_id=477665881]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bounds" unique_id=757311994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0057573, 2.9733887, -0.0051757097)
+mesh = SubResource("BoxMesh_c4u4w")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bounds" unique_id=1960374227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7282126, 2.0002747, 0.023100615)
+mesh = SubResource("BoxMesh_e2pca")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bounds" unique_id=319093418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.481047, 2.0002747, 3.493177)
+mesh = SubResource("BoxMesh_pdgt3")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=606364298]
+navigation_mesh = SubResource("NavigationMesh_cy0cm")
+
+[node name="FNaF2 Hall" parent="NavigationRegion3D" unique_id=1435388588 instance=ExtResource("1_7omc4")]
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=595010052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24230957, 3.1335373, 2.805336)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=849330852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24230957, 3.1335373, -2.6332626)
+light_color = Color(0.13208732, 0.16441488, 0.21166426, 1)
+shadow_enabled = true
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=2099895924]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.25, 3.657936, -0.02656746)
+light_color = Color(0.65406907, 0.32445085, 0.1953646, 1)
+spot_range = 5.3184114
+spot_angle = 62.75
+
+[node name="Swing Door (In 180)" parent="." unique_id=893965554 instance=ExtResource("2_c4u4w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79290116, 4.7683716e-07, 2.0591092)
+
+[node name="Swing Door (In 180)2" parent="." unique_id=2125524942 instance=ExtResource("2_c4u4w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6439557, 4.7683716e-07, 2.0591092)
+
+[node name="Swing Door (In 180)3" parent="." unique_id=1884303754 instance=ExtResource("2_c4u4w")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.79290116, 4.7683716e-07, -2.088585)
+
+[node name="Swing Door (In 180)4" parent="." unique_id=164996413 instance=ExtResource("2_c4u4w")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.6439557, 4.7683716e-07, -2.088585)
+
+[node name="Swing Door (In 90)" parent="." unique_id=432209200 instance=ExtResource("3_pdgt3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.473775, -4.7683716e-07, -3.743881)
+
+[node name="Swing Door (In 90)2" parent="." unique_id=1049155083 instance=ExtResource("3_pdgt3")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 12.473775, -4.7683716e-07, 11.300599)
+
+[node name="Swing Door (Out 90)" parent="." unique_id=698480228 instance=ExtResource("4_bpxoi")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 14.495642, 0, 2.7683048)
+
+[node name="Swing Door (Out 90)2" parent="." unique_id=410348476 instance=ExtResource("4_bpxoi")]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 14.495642, 0, 6.788819)

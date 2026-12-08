@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cl6dyx6f1b1ig"]
+
+[ext_resource type="Texture2D" uid="uid://sbmj36cjldid" path="res://Textures/Wall GreenPurple.png" id="1_jcvmb"]
+
+[resource]
+albedo_texture = ExtResource("1_jcvmb")
+texture_filter = 5

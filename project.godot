@@ -13,7 +13,7 @@ config_version=5
 config/name="Faz-Burger"
 run/main_scene="uid://cifyp31jim07j"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://ck43d7x0ekxc3"
 
 [display]
 

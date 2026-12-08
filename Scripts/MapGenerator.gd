@@ -5,6 +5,7 @@ const COLLISION_EPSILON: float = 0.01
 const INITIAL_GENERATION_DEPTH: int = 3
 const YIELD_EVERY_N_ATTEMPTS: int = 5
 const DEBUG_VISUAL_GENERATION: bool = false
+const NAV_LINK_OFFSET: float = 0.5
 
 @export var level_scene_dir: String = "res://Prefabs/Levels/"
 @export var door_types: Array[DoorTypeDefinition] = []
@@ -344,8 +345,34 @@ func _connect_door(door_record: DoorRecord) -> Node3D:
 	door_record.connected_room_node = new_room
 	_decrement_door_count(connection_type)
 
+	_link_doors_navigation(door_record.node, door_record.room_node)
+
 	print("[RoomGenerator] -> placed '", new_room.name, "' at ", new_room.global_position)
 	return new_room
+
+
+func _link_doors_navigation(door_node: Node3D, room_node: Node3D) -> void:
+	# The room on the other side of this door was placed so that its own
+	# matching door lands exactly on door_node's transform, rotated 180
+	# degrees around up (see target_transform in _connect_door). That means
+	# a point offset along door_node's local Z axis in one direction sits
+	# just inside this room, and the same offset in the opposite direction
+	# sits just inside the newly connected room - perfect for a nav link.
+	var door_transform := door_node.global_transform
+	var offset := door_transform.basis.z.normalized() * NAV_LINK_OFFSET
+
+	var link := NavigationLink3D.new()
+	link.name = "NavLink_" + door_node.name
+	link.bidirectional = true
+	link.enabled = true
+
+	var region := find_navigation_region(room_node)
+	var link_parent: Node = region if region != null else room_node
+	link_parent.add_child(link)
+
+	link.global_transform = Transform3D(Basis(), door_transform.origin)
+	link.start_position = offset
+	link.end_position = -offset
 
 
 func _find_and_place_room(target_transform: Transform3D, connection_type: String, must_preserve: bool) -> Variant:
@@ -353,7 +380,18 @@ func _find_and_place_room(target_transform: Transform3D, connection_type: String
 	for scene in level_scenes:
 		pool.append(room_templates[scene])
 
-	var placement = await _search_for_placement(pool, target_transform, connection_type, must_preserve)
+	# Unrelated rooms elsewhere on the map may still have unconnected doors
+	# waiting for their own (possibly fallback) room. Reserve the footprint
+	# each of those doors would need for its default fallback room so this
+	# placement doesn't box them in and leave them impossible to fill later.
+	# This is only a *preference*: _search_for_placement tracks it as a soft
+	# tie-breaker within its normal single pass rather than running a whole
+	# second search, so we don't multiply how many frames a placement can
+	# take (and with it, the window for a reentrant call - e.g. the player
+	# opening a freshly spawned door mid-search - to land on stale state).
+	var reserved_bounds := _get_unconnected_door_reservation_bounds()
+
+	var placement = await _search_for_placement(pool, target_transform, connection_type, must_preserve, reserved_bounds)
 	if placement != null:
 		return placement
 
@@ -363,29 +401,98 @@ func _find_and_place_room(target_transform: Transform3D, connection_type: String
 		return null
 
 	print("[RoomGenerator]    pool exhausted for ", connection_type, ", trying default room '", fallback_template.scene.resource_path.get_file(), "'")
-	return await _search_for_placement([fallback_template], target_transform, connection_type, false)
+	placement = await _search_for_placement([fallback_template], target_transform, connection_type, false, reserved_bounds)
+	if placement != null:
+		return placement
+
+	# Even the default room couldn't find a spot that's collision-free
+	# against real, already-placed geometry (reservations aside). Rather
+	# than leaving the door disconnected - a broken/impossible layout -
+	# force the default room into place anyway; a rare visual overlap is
+	# preferable to a generation failure.
+	print("[RoomGenerator]    default room collided against real geometry in every attempt for ", connection_type, "; forcing placement so the door still connects")
+	return _force_place_template(fallback_template, target_transform, connection_type)
 
 
-func _search_for_placement(templates: Array, target_transform: Transform3D, connection_type: String, must_preserve: bool) -> Variant:
+func _get_unconnected_door_reservation_bounds() -> Array[AABB]:
+	var reserved: Array[AABB] = []
+
+	for door_node in doors.keys():
+		var record: DoorRecord = doors[door_node]
+		if record.connected or record.pending:
+			continue
+
+		var fallback_template: RoomTemplate = default_templates.get(record.connection_type)
+		if fallback_template == null:
+			continue
+
+		var connector = _find_compatible_door(fallback_template, record.connection_type)
+		if connector == null:
+			continue
+
+		var reservation_target_transform = door_node.global_transform.rotated_local(Vector3.UP, PI)
+		var reservation_transform = reservation_target_transform * connector.local_transform.affine_inverse()
+		var reservation_bounds := _transform_bounds(fallback_template.bounds, reservation_transform)
+		reserved.append_array(reservation_bounds)
+
+	return reserved
+
+
+func _force_place_template(template: RoomTemplate, target_transform: Transform3D, connection_type: String) -> Variant:
+	var connector = _find_compatible_door(template, connection_type)
+	if connector == null:
+		return null
+
+	var candidate_transform: Transform3D = target_transform * connector.local_transform.affine_inverse()
+	var candidate_bounds := _transform_bounds(template.bounds, candidate_transform)
+	if candidate_bounds.is_empty():
+		return null
+
+	return {
+		"template": template,
+		"transform": candidate_transform,
+		"connecting_door": connector,
+		"bounds": candidate_bounds,
+	}
+
+
+const PROBE_OK: int = 0
+const PROBE_REJECTED: int = 1
+const PROBE_RESERVATION_ONLY: int = 2
+
+
+func _search_for_placement(templates: Array, target_transform: Transform3D, connection_type: String, must_preserve: bool, reserved_bounds: Array[AABB] = []) -> Variant:
 	if templates.is_empty():
 		return null
+
+	# A candidate that's completely clean (no collision with real rooms OR
+	# reserved fallback footprints) always wins immediately. If none turns
+	# up, we fall back to the first candidate seen that was only blocked by
+	# a *reservation* (never a real room) rather than exhausting the whole
+	# attempt budget and forcing an overlap with real geometry unnecessarily.
+	var soft_fallback: Variant = null
 
 	var attempts := 0
 	while attempts < MAX_PLACEMENT_ATTEMPTS:
 		attempts += 1
 
 		for template in _shuffled(templates):
-			var result = _try_template(template, target_transform, connection_type, must_preserve)
+			var result = _try_template(template, target_transform, connection_type, must_preserve, reserved_bounds)
 			if result != null:
-				return result
+				if not result.reservation_conflict:
+					return result
+				if soft_fallback == null:
+					soft_fallback = result
 
 		if attempts % YIELD_EVERY_N_ATTEMPTS == 0:
 			await get_tree().process_frame
 
-	return null
+	if soft_fallback != null:
+		print("[RoomGenerator]    used a reservation-conflicting (but real-collision-free) spot for ", connection_type, " after no fully clean spot was found")
+	return soft_fallback
 
 
-func _try_template(template: RoomTemplate, target_transform: Transform3D, connection_type: String, must_preserve: bool) -> Variant:
+func _try_template(template: RoomTemplate, target_transform: Transform3D, connection_type: String, must_preserve: bool, reserved_bounds: Array[AABB] = []) -> Variant:
 	var matching_doors: Array = []
 	for door in template.doors:
 		if is_compatible(connection_type, door.group):
@@ -405,22 +512,29 @@ func _try_template(template: RoomTemplate, target_transform: Transform3D, connec
 		if _bounds_collide_with_any(candidate_bounds, _placed_bounds_cache):
 			continue
 
-		if not _probe_validate(template, candidate_transform, door, candidate_bounds):
+		var reservation_conflict := _bounds_collide_with_any(candidate_bounds, reserved_bounds)
+
+		var probe_result := _probe_validate(template, candidate_transform, door, candidate_bounds, reserved_bounds)
+		if probe_result == PROBE_REJECTED:
 			print("[RoomGenerator]    '", template.scene.resource_path.get_file(), "' door '", door.path, "' rejected: a sub-door has no room to exist")
 			continue
+		if probe_result == PROBE_RESERVATION_ONLY:
+			reservation_conflict = true
 
 		return {
 			"template": template,
 			"transform": candidate_transform,
 			"connecting_door": door,
 			"bounds": candidate_bounds,
+			"reservation_conflict": reservation_conflict,
 		}
 
 	return null
 
 
-func _probe_validate(template: RoomTemplate, candidate_transform: Transform3D, connecting_door, candidate_bounds: Array[AABB]) -> bool:
+func _probe_validate(template: RoomTemplate, candidate_transform: Transform3D, connecting_door, candidate_bounds: Array[AABB], reserved_bounds: Array[AABB] = []) -> int:
 	var trial_bounds := candidate_bounds.duplicate()
+	var reservation_conflict := false
 
 	for door in template.doors:
 		if door == connecting_door:
@@ -442,13 +556,15 @@ func _probe_validate(template: RoomTemplate, candidate_transform: Transform3D, c
 		if probe_bounds.is_empty():
 			continue
 		if _bounds_collide_with_any(probe_bounds, _placed_bounds_cache):
-			return false
+			return PROBE_REJECTED
 		if _bounds_collide_with_any(probe_bounds, trial_bounds):
-			return false
+			return PROBE_REJECTED
+		if _bounds_collide_with_any(probe_bounds, reserved_bounds):
+			reservation_conflict = true
 
 		trial_bounds.append_array(probe_bounds)
 
-	return true
+	return PROBE_RESERVATION_ONLY if reservation_conflict else PROBE_OK
 
 
 func _find_compatible_door(template: RoomTemplate, group: String) -> Variant:

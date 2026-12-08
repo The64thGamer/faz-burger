@@ -51,6 +51,10 @@ metadata/_custom_type_script = "uid://cgi5ui6gb0gj8"
 environment = SubResource("Environment_cy0cm")
 
 [node name="Animatronic" parent="." unique_id=842666213 instance=ExtResource("1_mxnmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7205448, 0, 2.5403633)
+
+[node name="Animatronic2" parent="." unique_id=1938827178 instance=ExtResource("1_mxnmf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.830922, 0, -4.3638988)
 
 [node name="PlayerWilliam" type="CharacterBody3D" parent="." unique_id=1278395121 groups=["Player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6321108, 0, 0)
@@ -147,5 +151,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Map" type="Node3D" parent="." unique_id=1797693099 groups=["Map"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
 script = ExtResource("5_q4iis")
 door_types = Array[ExtResource("7_4eo0i")]([SubResource("Resource_sbmry"), SubResource("Resource_4eo0i"), SubResource("Resource_86ljf")])
